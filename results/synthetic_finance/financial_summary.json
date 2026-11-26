@@ -1,0 +1,42 @@
+{
+  "observations": {
+    "alpha": 1.0839536362002855,
+    "alpha_detrended": 1.0829894746169335,
+    "trend_slope": 9.145250942182516e-07,
+    "near_origin_visits": 3228,
+    "detrended_near_origin_visits": 4421
+  },
+  "first_timestamp": "2020-01-01 09:30:00",
+  "last_timestamp": "2020-03-24 15:59:00",
+  "observations_Price": {
+    "mean": 0.00015375933020475235,
+    "std": 0.03032562683922719,
+    "skewness": -0.002644461951312273,
+    "excess_kurtosis": 4.490560923350993
+  },
+  "observations_Log price": {
+    "mean": 1.5105794566482574e-06,
+    "std": 0.00030942999815704433,
+    "skewness": -0.006878239236763107,
+    "excess_kurtosis": 4.330821598956681
+  },
+  "minutes_Price": {
+    "mean": 0.00014902236444268557,
+    "std": 0.030335899701429216,
+    "skewness": -0.0020060635549002457,
+    "excess_kurtosis": 4.4946083391219345
+  },
+  "minutes_Log price": {
+    "mean": 1.458565501097931e-06,
+    "std": 0.00030953584506865394,
+    "skewness": -0.0062863709806947,
+    "excess_kurtosis": 4.334652532315019
+  },
+  "minutes": {
+    "alpha": 1.0595604426843073,
+    "alpha_detrended": 1.0590170411292552,
+    "trend_slope": 1.765917074403814e-07,
+    "near_origin_visits": 3228,
+    "detrended_near_origin_visits": 4405
+  }
+}

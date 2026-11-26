@@ -1,1 +1,5 @@
-SAW descriptive exponent 1.456317842898356
+SAW initialization 20: 0.002 s
+SAW initialization 50: 0.007 s
+SAW initialization 100: 0.023 s
+SAW descriptive scaling exponent: 1.4885214237174023
+Financial experiments skipped: supply --csv with historical prices.
