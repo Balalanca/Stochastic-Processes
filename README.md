@@ -1,26 +1,115 @@
-﻿# Stochastic processes and financial time series
+# Stochastic Processes and Financial Time Series
 
-![Tests](https://github.com/Balalanca/Stochastic-Processes/actions/workflows/tests.yml/badge.svg)
-Refactored from undergraduate random-walk experiments. The project compares recurrence in dimensions 1–4, samples self-avoiding walks with the pivot algorithm, and studies empirical log-price increments. A straight walk guarantees a valid initial state; burn-in and thinning are explicit. Thinning does not guarantee independent samples.
+[![Tests](https://github.com/Balalanca/Stochastic-Processes/actions/workflows/tests.yml/badge.svg)](https://github.com/Balalanca/Stochastic-Processes/actions)
 
-The expected squared displacement of a simple symmetric walk is n; for 2D self-avoiding walks the predicted scaling is approximately n^1.5. Recurrence means eventual return probability one in dimensions 1 and 2, not a guarantee of return over a finite horizon.
+A computational investigation of stochastic dynamics, random walks, self-avoiding paths and statistical scaling in financial time series.
 
-Financial analysis accepts a CSV with Date, Time and Close columns in the original format. It sorts observations, rejects duplicate timestamps, and restricts lagged increments to uninterrupted one-minute segments. It reports descriptive scaling, not a trading signal. Original coursework reported 856,474 rows and a scaling exponent of 1.226 using row-based lags; this result is historical and is not reproduced here because the dataset was not supplied. Obtain the dataset separately from https://doi.org/10.17632/smvny46yrg.1 and verify redistribution terms. Run `python experiment.py --csv path/to/SPX.txt`. Without data only synthetic simulations run. No claims of forecasting or alpha.
+## Overview
 
-## Run
-```bash
-python -m venv .venv
-# Activate the environment for your OS, then:
-pip install -r requirements.txt
-python -m pytest -q
-python experiment.py
-```
-Generated figures are in `results/`.
+This project explores the relationship between microscopic stochastic dynamics and macroscopic statistical properties through numerical simulations and statistical analysis.
 
-## Local verification
-Default experiment executed successfully in the preparation environment. Output is recorded in `experiment.log`; generated artifacts are under `results/`. Runtime measurements are machine-dependent.
+The investigation focuses on recurrence, diffusion, geometric constraints and scaling behaviour.
 
-### Selected output
+## Simple Random Walks
 
-![Generated experiment result](results/recurrence.png)
+A discrete random walk in dimension $d$ is defined by
 
+$$
+X_n=\sum_{k=1}^{n}\xi_k.
+$$
+
+Each increment is independently selected from the positive and negative coordinate directions.
+
+For a simple symmetric random walk,
+
+$$
+\mathbb{E}[\|X_n-X_0\|^2]=n.
+$$
+
+Numerical experiments investigate recurrence in dimensions one through four.
+
+Simple symmetric random walks are recurrent in dimensions one and two and transient in dimensions three and higher.
+
+### Recurrence Analysis
+
+![Random walk recurrence](results/recurrence.png)
+
+## Self-Avoiding Walks
+
+Self-avoiding walks impose the additional constraint
+
+$$
+X_i\neq X_j,\qquad i\neq j.
+$$
+
+The resulting correlations produce scaling behaviour different from that of ordinary random walks.
+
+The expected squared displacement follows the asymptotic scaling relation
+
+$$
+\mathbb{E}[\|X_n-X_0\|^2]\sim n^{2\nu}.
+$$
+
+For two-dimensional self-avoiding walks, the predicted scaling exponent is $2\nu=3/2$.
+
+The simulation uses pivot sampling with explicit burn-in, thinning and self-intersection validation. Thinning does not guarantee independent samples.
+
+### Scaling Analysis
+
+![Self-avoiding walk scaling](results/saw.png)
+
+## Financial Time Series
+
+The financial analysis module investigates the statistical properties of logarithmic price increments:
+
+$$
+r_\tau(t)=\log P(t+\tau)-\log P(t).
+$$
+
+Mean squared increments are evaluated across multiple time horizons:
+
+$$
+M(\tau)=\mathbb{E}[r_\tau(t)^2].
+$$
+
+The implementation supports:
+
+- Timestamp validation and chronological sorting
+- Positive-price validation
+- Duplicate observation detection
+- Discontinuity-aware time-series segmentation
+- Multi-scale statistical analysis
+- Mean squared log-price increment estimation
+
+Only uninterrupted one-minute observation segments are used when calculating lagged increments.
+
+The analysis is descriptive rather than predictive.
+
+## Numerical Methodology
+
+- Monte Carlo simulation
+- Seeded random number generation
+- Markov chain sampling
+- Log-log scaling analysis
+- Statistical estimation
+- Time-series preprocessing
+
+## Reproducibility
+
+    pip install -r requirements.txt
+    python -m pytest -q
+    python experiment.py
+
+To analyse financial data:
+
+    python experiment.py --csv path/to/prices.csv
+
+The input CSV must contain `Date`, `Time` and `Close` columns, with dates in MM/DD/YYYY format and times in HHMM format.
+
+The default experiments do not require an external dataset.
+
+Generated figures and numerical outputs are saved in `results/`.
+
+## Technologies
+
+Python, NumPy, Pandas, Matplotlib, probability theory, Monte Carlo methods and statistical modelling.
