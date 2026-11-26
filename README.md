@@ -1,4 +1,6 @@
-# Stochastic processes and financial time series
+﻿# Stochastic processes and financial time series
+
+![Tests](https://github.com/Balalanca/Stochastic-Processes/actions/workflows/tests.yml/badge.svg)
 Refactored from undergraduate random-walk experiments. The project compares recurrence in dimensions 1–4, samples self-avoiding walks with the pivot algorithm, and studies empirical log-price increments. A straight walk guarantees a valid initial state; burn-in and thinning are explicit. Thinning does not guarantee independent samples.
 
 The expected squared displacement of a simple symmetric walk is n; for 2D self-avoiding walks the predicted scaling is approximately n^1.5. Recurrence means eventual return probability one in dimensions 1 and 2, not a guarantee of return over a finite horizon.
@@ -21,3 +23,4 @@ Default experiment executed successfully in the preparation environment. Output 
 ### Selected output
 
 ![Generated experiment result](results/recurrence.png)
+
